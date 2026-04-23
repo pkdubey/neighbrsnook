@@ -6528,8 +6528,8 @@ class AuthController extends Controller
 
     public function alert(Request $request)
     {
-        $accessToken = 'EAATp9YsT5QwBOy4xeoqIbpeWFIilczlvwMUZCuUnl1WR9Q3fZAhcNKk0mi40BUZC8KBSpd14kFverNqRfOZB5TEfXGTKZBDf2Qwe11FLEZC5AE0LM6IcjhYi3NwrTzOwiQf7mm6ve2aV5hZAFo1cZCL4vV8YGT2sCPWdAi8yBp3C5ZCOOBJJuXXcEQNRhsl2vGiuJiZA9GozviQ3VJDNwZByev6O7F0NOkYa2wufGJGdvJa';
-        $phoneNumberId = '543346142206698'; // ✅ Yeh naya number ID hai
+        $accessToken = env('WHATSAPP_ACCESS_TOKEN');
+        $phoneNumberId = env('WHATSAPP_PHONE_NUMBER_ID');
         $pin = '123456'; // Chahe to $request->input('pin') se dynamic bana le
 
         $url = "https://graph.facebook.com/v19.0/{$phoneNumberId}/settings/account/two-step";

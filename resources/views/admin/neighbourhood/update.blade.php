@@ -938,7 +938,7 @@
     
     window.onload = initMap;
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDKMOSZd7payThjGKvQDXqf45r9exzlhB8&libraries=places&callback=initMap" loading="async" defer></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=places&callback=initMap" loading="async" defer></script>
 
 <style>
     #suggestions {

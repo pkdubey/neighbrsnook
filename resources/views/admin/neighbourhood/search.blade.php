@@ -88,7 +88,7 @@
 		if (existingScript) existingScript.remove();
 		var script = document.createElement('script');
 		script.src =
-			'https://maps.googleapis.com/maps/api/js?key=AIzaSyBGuZG_79G2RJG2gwy1GSMJKnBbpqad7Ho&callback=initMap&v=' +
+			'https://maps.googleapis.com/maps/api/js?key={{ env("GOOGLE_PLACES_API_KEY") }}&callback=initMap&v=' +
 			new Date().getTime();
 		script.async = true;
 		script.defer = true;

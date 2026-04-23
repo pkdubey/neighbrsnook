@@ -474,7 +474,7 @@ Finish your third step and start engaging with your neighbours today.">
 
     <!-- Google Maps API -->
     <script
-        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAExRKvBdk1Fb2kocuBS-QlPt-dQC6uBQU&libraries=geometry,places"
+        src="https://maps.googleapis.com/maps/api/js?key={{ env('GOOGLE_MAPS_API_KEY') }}&libraries=geometry,places"
         async defer></script>
 
     <script>
