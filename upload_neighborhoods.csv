@@ -1,0 +1,3 @@
+name,description,latitude,longitude,geo_address,area,city_id,state_id,country_id,pincode,primary_radius,secondary_radius
+Sector 12 Noida,Residential Sector,28.5921,77.3467,"Sector 12, Noida, Uttar Pradesh",Sector 12,64,30,100,201301,1,0
+Sector 10 Noida,Commercial Sector,28.585,77.34,"Sector 10, Noida, Uttar Pradesh",Sector 10,64,30,100,201301,1,0

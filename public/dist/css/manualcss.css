@@ -1,0 +1,44 @@
+div#eventlist3652 {
+    display: none;
+}
+
+div#business3652 {
+    display: none;
+}
+div#group3652 {
+    display: none;
+}
+
+div#post3529 {
+    display: none;
+}
+
+div#post652 {
+    display: none;
+}
+
+table#bussioncommt87 {
+    display: none;
+}
+
+div#post3529 {
+    display: none;
+}
+
+table#tkptry4689 {
+    display: none;
+}
+
+table#groptlteB {
+    display: none;
+}
+
+.pagination .hidden p.text-sm {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .modal .modal-dialog {
+        width: 960px !important;
+    }
+}

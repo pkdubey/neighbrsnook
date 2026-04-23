@@ -1,0 +1,54 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    
+    # Redirect /public/dist to /testneighbrsnook/public/dist
+    RewriteCond %{REQUEST_URI} ^/public/dist/
+    RewriteRule ^public/(.*)$ /testneighbrsnook/public/$1 [L]
+    
+    # Allow direct access to dist assets
+    RewriteCond %{REQUEST_URI} ^/dist/(css|js|images|fonts)/
+    RewriteCond %{DOCUMENT_ROOT}/testneighbrsnook/public%{REQUEST_URI} -f
+    RewriteRule ^dist/(.*)$ public/dist/$1 [L]
+    
+    # Allow direct access to assets inside public/
+    RewriteCond %{REQUEST_URI} ^/public/(css|js|images|fonts|storage)/
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule .* - [L]
+    
+    # Serve static files directly
+    RewriteCond %{REQUEST_URI} \.(css|js|jpg|jpeg|png|gif|svg|ico|woff|woff2|ttf|eot|otf)$
+    RewriteCond %{DOCUMENT_ROOT}/testneighbrsnook/public%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ public/$1 [L]
+    
+    # Rewrite all other requests to public/index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/index.php [QSA,L]
+</IfModule>
+
+Options -Indexes
+
+# Allow static files
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|svg|ico|woff|woff2|ttf|eot|otf)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Allow from all
+    </IfModule>
+</FilesMatch>
+
+# Block sensitive files
+<FilesMatch "^(\.env|\.env.example|\.git|\.gitignore|\.gitattributes|composer\.json|composer\.lock|package\.json|package\-lock\.json|yarn\.lock|artisan|server\.php|phpunit\.xml|docker\-compose\.yml|database\.sqlite)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

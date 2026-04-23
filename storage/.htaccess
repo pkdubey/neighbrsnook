@@ -1,0 +1,16 @@
+# Allow access to storage files
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # Ensure that files are served correctly from storage
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ ../storage/app/public/$1 [L]
+</IfModule>
+
+# Allow access to all files in storage directory
+<FilesMatch "\.(jpg|jpeg|png|gif|bmp|webp|svg|ico|pdf|mp4|mp3|avi|mov|wmv|txt|zip)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

@@ -1,0 +1,31 @@
+User-agent: *
+
+# ❌ BLOCK API
+Disallow: /api/
+
+# ❌ BLOCK POST-only form handlers
+Disallow: /contact-form
+Disallow: /delete-account*
+
+# ❌ BLOCK sensitive/auth/admin areas
+Disallow: /admin/
+Disallow: /admin_old/
+Disallow: /login
+Disallow: /register
+Disallow: /logout
+Disallow: /otp_verify
+Disallow: /send-otp
+Disallow: /oldadmin
+
+# ❌ BLOCK internal system folders
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /node_modules/
+Disallow: /bootstrap/
+Disallow: /config/
+
+# ✔ ALLOW all public pages (home, blog, static pages)
+Allow: /
+
+# ✔ Allow sitemap
+Allow: /sitemap.xml
