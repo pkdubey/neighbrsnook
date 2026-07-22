@@ -20,7 +20,7 @@
 1. **Website:** https://neighbrsnook.com
 2. **Mobile App:** [Android] https://play.google.com/store/apps/details?id=com.app_neighbrsnook&hl=en_IN
    [iOS] https://apps.apple.com/in/app/neighbrsnook/id6746369263
-3. **Admin Panel:** https://neighbrsnook.com/admin/login
+3. **Admin Panel:** https://www.neighbrsnook.com/admin_access/login
 
 Username: pavan05992@gmail.com
 Password: Pkdubey@00
